@@ -23,26 +23,26 @@ We will shift from using WFS 1.0.0 to using WFS 1.1.0. Harvesting of information
 
 WGS84BoundingBox tag needs to be parsed and stored for each layer as xmin, ymin, xmax, ymax.
 For data requests send to the WPS the following example should be used to build up the URL. (more at the end of the page)
+
+
     ### GENT MapServer
     http://mapservices-gent.tudor.lu/gent_ows?&SERVICE=WFS&
     VERSION=1.0.0&REQUEST=GetCapabilities
     http://mapservices-gent.tudor.lu/gent_ows?&SERVICE=WFS&
     VERSION=1.1.0&REQUEST=GetCapabilities
-    
+
     # working with BBOX as y,x
     http://mapservices-gent.tudor.lu/gent_ows?&SERVICE=WFS&
     REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=GE_building_footprints&
     MAXFEATURES=10&
     &BBOX=49,3,52,5,EPSG:4326
-    &SRSNAME=EPSG:31370
-    
+    &SRSNAME=EPSG:31370    
     # working with BBOX as y,x AND extended EPSG definition
     http://mapservices-gent.tudor.lu/gent_ows?&SERVICE=WFS&
     REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=GE_building_footprints&
     MAXFEATURES=10&
     &BBOX=49,3,52,5,urn:x-ogc:def:crs:EPSG:4326
     &SRSNAME=EPSG:31370
-    
     
     
     ### GENT GeoServer
@@ -57,21 +57,18 @@ For data requests send to the WPS the following example should be used to build 
     MAXFEATURES=10
     &BBOX=3,49,5,52,EPSG:4326
     &SRSNAME=EPSG:31370
-    
     # !!! NOT working with BBOX as y,x AND traditional EPSG:4326 setting
     http://extragisqa.gent.be/geoserver/Gent/ows?SERVICE=WFS&
     REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=Gent:GH_BuildingInformation2&
     MAXFEATURES=10
     &BBOX=49,3,52,5,EPSG:4326
     &SRSNAME=EPSG:31370
-    
     # !!! working with BBOX as y,x AND extended EPSG definition
     http://extragisqa.gent.be/geoserver/Gent/ows?SERVICE=WFS&
     REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=Gent:GH_BuildingInformation2&
     MAXFEATURES=10
     &BBOX=49,3,52,5,urn:x-ogc:def:crs:EPSG:4326
     &SRSNAME=EPSG:31370
-    
     
     
     ### ABERDEEN MapServer
@@ -86,14 +83,12 @@ For data requests send to the WPS the following example should be used to build 
     MAXFEATURES=10&
     &BBOX=-9,49,4,62,EPSG:4326
     &SRSNAME=EPSG:27700
-    
     # working with BBOX as y,x
     http://mapservices-aberdeen.tudor.lu/aberdeen_ows?&SERVICE=WFS&
     REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=AB_building_footprints&
     MAXFEATURES=10&
     &BBOX=49,-9,62,4,EPSG:4326
     &SRSNAME=EPSG:27700
-    
     # working with BBOX as y,x AND extended EPSG definition
     http://mapservices-aberdeen.tudor.lu/aberdeen_ows?&SERVICE=WFS&
     REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=AB_building_footprints&
@@ -118,14 +113,12 @@ For data requests send to the WPS the following example should be used to build 
     MAXFEATURES=10&
     &BBOX=-9,49,4,62,EPSG:4326
     &SRSNAME=EPSG:27700
-    
     # working with BBOX as y,x
     http://maps.aberdeencity.gov.uk/arcgis/services/iGuess_WCS/MapServer/WFSServer?
     REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=iGuess_WCS:Scottish_Government_Data_Zone_Boundaries_2011&
     MAXFEATURES=10&
     &BBOX=49,-9,62,4,EPSG:4326
     &SRSNAME=EPSG:27700
-    
     # working with BBOX as y,x AND extended EPSG definition
     http://maps.aberdeencity.gov.uk/arcgis/services/iGuess_WCS/MapServer/WFSServer?
     REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=iGuess_WCS:Scottish_Government_Data_Zone_Boundaries_2011&
