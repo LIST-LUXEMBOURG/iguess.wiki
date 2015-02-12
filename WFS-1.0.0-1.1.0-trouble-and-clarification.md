@@ -28,10 +28,10 @@ For data requests send to the WPS the following example should be used to build 
 
     http://maps.aberdeencity.gov.uk/arcgis/services/iGuess_WCS/MapServer/WFSServer?
     REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=iGuess_WCS:Scottish_Government_Data_Zone_Boundaries_2011&
-    MAXFEATURES=10&
     &BBOX=49,-9,62,4,urn:x-ogc:def:crs:EPSG:4326
     &SRSNAME=EPSG:27700
 
+In fact this means that for a request a BBOX is always given in Lat/Lon with its corresponding URN definition in EPSG:4326. Requested data will be retrieved in local SRS by SRSNAME
 (more examples for the different cities at the end of the page)
 
 
