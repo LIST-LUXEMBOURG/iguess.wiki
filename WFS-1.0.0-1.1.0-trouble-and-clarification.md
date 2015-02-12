@@ -45,18 +45,18 @@ http://docs.geoserver.org/stable/en/user/services/wfs/basics.html
 
 
 
-`GENT MapServer
-http://mapservices-gent.tudor.lu/gent_ows?&SERVICE=WFS&
-VERSION=1.0.0&REQUEST=GetCapabilities
-http://mapservices-gent.tudor.lu/gent_ows?&SERVICE=WFS&
-VERSION=1.1.0&REQUEST=GetCapabilities
+    GENT MapServer
+    http://mapservices-gent.tudor.lu/gent_ows?&SERVICE=WFS&
+    VERSION=1.0.0&REQUEST=GetCapabilities
+    http://mapservices-gent.tudor.lu/gent_ows?&SERVICE=WFS&
+    VERSION=1.1.0&REQUEST=GetCapabilities
 
-# working with BBOX as y,x
-http://mapservices-gent.tudor.lu/gent_ows?&SERVICE=WFS&
-REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=GE_building_footprints&
-MAXFEATURES=10&
-&BBOX=49,3,52,5,EPSG:4326
-&SRSNAME=EPSG:31370
+    # working with BBOX as y,x
+    http://mapservices-gent.tudor.lu/gent_ows?&SERVICE=WFS&
+    REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=GE_building_footprints&
+    MAXFEATURES=10&
+    &BBOX=49,3,52,5,EPSG:4326
+    &SRSNAME=EPSG:31370
 
 # working with BBOX as y,x AND extended EPSG definition
 http://mapservices-gent.tudor.lu/gent_ows?&SERVICE=WFS&
