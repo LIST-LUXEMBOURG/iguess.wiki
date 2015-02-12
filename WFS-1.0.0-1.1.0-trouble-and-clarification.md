@@ -1,0 +1,34 @@
+So, after some long and hard path walking...
+
+By referencing GeoServer WFS of Ghent and Aberdeen (ESRI) we discovered that we were relying on non-standardised protocol answers of MapServer. All other servers treat the standards the standardised way and we should stick to this. However, this involves a recoding of significant parts of iGUESS (Harvester, mass import, WPS check, WPS request-URL builder, ...)
+
+We will shift from using WFS 1.0.0 to using WFS 1.1.0. Harvesting of information needs to be changed
+`<wfs:FeatureTypeList>
+<wfs:FeatureType>
+<wfs:Name>iGuess_WCS:Building_Polygons</wfs:Name>
+<wfs:Title>Building_Polygons</wfs:Title>
+<wfs:DefaultSRS>urn:ogc:def:crs:EPSG:6.9:4326</wfs:DefaultSRS>
+<wfs:OtherSRS>EPSG:27700</wfs:OtherSRS>
+<wfs:OtherSRS>EPSG:3857</wfs:OtherSRS>
+<wfs:OutputFormats>
+<wfs:Format>text/xml; subType=gml/3.1.1/profiles/gmlsf/1.0.0/0</wfs:Format>
+</wfs:OutputFormats>
+<ows:WGS84BoundingBox>
+<ows:LowerCorner>-9.4963867543478173 49.76618581067838</ows:LowerCorner>
+<ows:UpperCorner>3.6347442348280357 61.581679300871677</ows:UpperCorner>
+</ows:WGS84BoundingBox>
+</wfs:FeatureType>`
+
+
+
+
+
+
+Hints about BBOX treatment:
+http://augusttown.blogspot.com/2010/08/mysterious-bbox-parameter-in-web.html
+
+reprojection of WFS:
+http://gis.stackexchange.com/questions/41341/geoserver-wfs-getfeature-returns-no-features-when-reprojecting-postgis-layer
+
+Axis ordering in GeoServer WFS:
+http://docs.geoserver.org/stable/en/user/services/wfs/basics.html
