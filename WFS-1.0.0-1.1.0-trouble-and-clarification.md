@@ -1,9 +1,11 @@
-So, after some long and hard path walking...
+So, after some long and hard path...
 
-By referencing GeoServer WFS of Ghent and Aberdeen (ESRI) we discovered that we were relying on non-standardised protocol answers of MapServer. All other servers treat the standards the standardised way and we should stick to this. However, this involves a recoding of significant parts of iGUESS (Harvester, mass import, WPS check, WPS request-URL builder, ...)
+By referencing GeoServer WFS of Ghent and Aberdeen (ESRI) we discovered that we were relying on non-standardised protocol answers of MapServer. All other servers treat the standards the standardised way and we should stick to this. However, this involves a re-coding for significant parts of iGUESS (Harvester, mass import, WPS check, WPS request-URL builder, ...)
 
-We will shift from using WFS 1.0.0 to using WFS 1.1.0. Harvesting of information needs to be changed
+We will shift from using WFS 1.0.0 to using WFS 1.1.0. This enabled iGUESS to read any GeoServer and ESRI WFS as well as MapServer, of course.
+In general, harvesting of information needs to be changed
 
+    # Extract of a GetCapabilities of WFS 1.1.0
     <wfs:FeatureTypeList>
     <wfs:FeatureType>
     <wfs:Name>iGuess_WCS:Building_Polygons</wfs:Name>
@@ -22,7 +24,8 @@ We will shift from using WFS 1.0.0 to using WFS 1.1.0. Harvesting of information
 
 
 WGS84BoundingBox tag needs to be parsed and stored for each layer as xmin, ymin, xmax, ymax.
-For data requests send to the WPS the following example should be used to build up the URL. (more at the end of the page)
+For data requests send to the WPS the following example should be used to build up the URL. Mind that for BBOX x and y parameters are switched.
+(more examples for the different cities at the end of the page)
 
 
     ### GENT MapServer
