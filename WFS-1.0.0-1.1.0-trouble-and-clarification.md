@@ -3,6 +3,7 @@ So, after some long and hard path walking...
 By referencing GeoServer WFS of Ghent and Aberdeen (ESRI) we discovered that we were relying on non-standardised protocol answers of MapServer. All other servers treat the standards the standardised way and we should stick to this. However, this involves a recoding of significant parts of iGUESS (Harvester, mass import, WPS check, WPS request-URL builder, ...)
 
 We will shift from using WFS 1.0.0 to using WFS 1.1.0. Harvesting of information needs to be changed
+
 `<wfs:FeatureTypeList>
 <wfs:FeatureType>
 <wfs:Name>iGuess_WCS:Building_Polygons</wfs:Name>
@@ -19,9 +20,14 @@ We will shift from using WFS 1.0.0 to using WFS 1.1.0. Harvesting of information
 </ows:WGS84BoundingBox>
 </wfs:FeatureType>`
 
+WGS84BoundingBox tag needs to be parsed and stored for each layer as xmin, ymin, xmax, ymax.
+For data requests send to the WPS the following example should be used to build up the URL
 
-
-
+`http://maps.aberdeencity.gov.uk/arcgis/services/iGuess_WCS/MapServer/WFSServer?
+REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=iGuess_WCS:Scottish_Government_Data_Zone_Boundaries_2011&
+MAXFEATURES=10&
+&BBOX=49,-9,62,4,urn:x-ogc:def:crs:EPSG:4326
+&SRSNAME=EPSG:27700`
 
 
 Hints about BBOX treatment:
