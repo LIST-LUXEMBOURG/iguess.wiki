@@ -24,11 +24,11 @@ We will shift from using WFS 1.0.0 to using WFS 1.1.0. Harvesting of information
 WGS84BoundingBox tag needs to be parsed and stored for each layer as xmin, ymin, xmax, ymax.
 For data requests send to the WPS the following example should be used to build up the URL. (more at the end of the page)
 
-`http://maps.aberdeencity.gov.uk/arcgis/services/iGuess_WCS/MapServer/WFSServer?
-REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=iGuess_WCS:Scottish_Government_Data_Zone_Boundaries_2011&
-MAXFEATURES=10&
-&BBOX=49,-9,62,4,urn:x-ogc:def:crs:EPSG:4326
-&SRSNAME=EPSG:27700`
+    http://maps.aberdeencity.gov.uk/arcgis/services/iGuess_WCS/MapServer/WFSServer?
+    REQUEST=GetFeature&VERSION=1.1.0&TYPENAME=iGuess_WCS:Scottish_Government_Data_Zone_Boundaries_2011&
+    MAXFEATURES=10&
+    &BBOX=49,-9,62,4,urn:x-ogc:def:crs:EPSG:4326
+    &SRSNAME=EPSG:27700
 
 
 
@@ -45,7 +45,7 @@ http://docs.geoserver.org/stable/en/user/services/wfs/basics.html
 
 
 
-`### GENT MapServer
+`GENT MapServer
 http://mapservices-gent.tudor.lu/gent_ows?&SERVICE=WFS&
 VERSION=1.0.0&REQUEST=GetCapabilities
 http://mapservices-gent.tudor.lu/gent_ows?&SERVICE=WFS&
