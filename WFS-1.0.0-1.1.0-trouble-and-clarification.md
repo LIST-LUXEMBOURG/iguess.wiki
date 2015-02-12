@@ -3,7 +3,7 @@ So, after some long and hard path...
 By referencing GeoServer WFS of Ghent and Aberdeen (ESRI) we discovered that we were relying on non-standardised protocol answers of MapServer. All other servers treat the standards the standardised way and we should stick to this. However, this involves a re-coding of significant parts of iGUESS (Harvester, mass import, WPS check, WPS request-URL builder, ...)
 
 We will shift from using WFS 1.0.0 to using WFS 1.1.0. This enabled iGUESS to read any GeoServer and ESRI WFS as well as MapServer, of course.
-In general, harvesting of information needs to be changed
+In general, harvesting of information needs to be changed.
 
     # Extract of a GetCapabilities of WFS 1.1.0
     <wfs:FeatureTypeList>
@@ -22,7 +22,9 @@ In general, harvesting of information needs to be changed
     </ows:WGS84BoundingBox>
     </wfs:FeatureType>`
 
-
+Prerequisites:
+- At least local EPSG and EPSG:4326 needs to be announced by the server.
+- Identification of the local EPSG must not come from GetCapabilities. This could dependent on the default SRS set in the server and this might be different or even wrong for each layer (see example above).
 WGS84BoundingBox tag needs to be parsed and stored for each layer as xmin, ymin, xmax, ymax.
 For data requests send to the WPS the following example should be used to build up the URL. Mind that for BBOX x and y parameters are switched.
 
