@@ -20,11 +20,12 @@ In general, harvesting of information needs to be changed.
     <ows:LowerCorner>-9.4963867543478173 49.76618581067838</ows:LowerCorner>
     <ows:UpperCorner>3.6347442348280357 61.581679300871677</ows:UpperCorner>
     </ows:WGS84BoundingBox>
-    </wfs:FeatureType>`
+    </wfs:FeatureType>
 
 Prerequisites:
 - At least local EPSG and EPSG:4326 needs to be announced by the server.
 - Identification of the local EPSG must not come from GetCapabilities. This could dependent on the default SRS set in the server and this might be different or even wrong for each layer (see example above).
+
 WGS84BoundingBox tag needs to be parsed and stored for each layer as xmin, ymin, xmax, ymax.
 For data requests send to the WPS the following example should be used to build up the URL. Mind that for BBOX x and y parameters are switched.
 
