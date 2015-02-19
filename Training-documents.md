@@ -1,4 +1,4 @@
-[Introduction](http://crte.github.io/iguess/documents/Introduction_training_iGUESS.pdf)
+[Introduction](http://list-erin.github.io/iguess/documents/Introduction_training_iGUESS.pdf)
 
 [I explore the published content
 of iGUESS
