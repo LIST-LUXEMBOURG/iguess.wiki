@@ -1,3 +1,3 @@
-[iGUESS – An integrated Geospatial Urban dEcision Support System for Smart City Energy Planning](http://crte.github.io/iguess/documents/)
+[iGUESS – An integrated Geospatial Urban dEcision Support System for Smart City Energy Planning](https://github.com/ERIN-LIST/iguess/blob/gh-pages/documents/iGUESS_for_Smart-City-Energy-Planning_Toronto-2014.pdf)
 
-[iGUESS-SL – An integrated Geospatial Urban dEcision Support System for Smart City Logistics](http://crte.github.io/iguess/documents/)
+[iGUESS-SL – An integrated Geospatial Urban dEcision Support System for Smart City Logistics](https://github.com/ERIN-LIST/iguess/blob/gh-pages/documents/iGUESS_for_Smart-City-Logistics_London-2014.pdf)
